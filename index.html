@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DQ Tetris Game</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Browser Arcade</p>
+          <h1>DQ Tetris</h1>
+          <p class="hero-copy">
+            Stack clean lines, chase a bigger score, and keep the well under control as the speed ramps up.
+          </p>
+        </div>
+        <button id="restart-button" class="primary-button" type="button">Restart Game</button>
+      </header>
+
+      <main class="game-layout">
+        <section class="board-card" aria-label="Tetris board panel">
+          <div class="board-frame">
+            <canvas id="game-board" width="320" height="640" aria-label="Tetris game board"></canvas>
+            <div id="game-over-overlay" class="overlay hidden" aria-live="polite">
+              <div class="overlay-card">
+                <p class="overlay-label">Game Over</p>
+                <h2>Stack reached the top</h2>
+                <p>
+                  Final score:
+                  <strong id="final-score">0</strong>
+                </p>
+                <button id="overlay-restart" class="primary-button" type="button">Play Again</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="panel stats-panel" aria-label="Score panel">
+            <div class="stat-block">
+              <span class="stat-label">Score</span>
+              <strong id="score">0</strong>
+            </div>
+            <div class="stat-grid">
+              <div class="stat-block compact">
+                <span class="stat-label">Lines</span>
+                <strong id="lines">0</strong>
+              </div>
+              <div class="stat-block compact">
+                <span class="stat-label">Level</span>
+                <strong id="level">1</strong>
+              </div>
+            </div>
+            <div class="status-row">
+              <span>Status</span>
+              <strong id="status">Ready</strong>
+            </div>
+          </section>
+
+          <section class="panel next-panel" aria-label="Next piece preview">
+            <div class="panel-heading">
+              <h2>Next Piece</h2>
+            </div>
+            <canvas id="next-piece" width="140" height="140" aria-label="Next Tetris piece preview"></canvas>
+          </section>
+
+          <section class="panel controls-panel" aria-label="Controls and instructions">
+            <div class="panel-heading">
+              <h2>Keyboard</h2>
+            </div>
+            <ul class="instruction-list">
+              <li><span>← / →</span> Move left or right</li>
+              <li><span>↓</span> Soft drop</li>
+              <li><span>↑ or X</span> Rotate clockwise</li>
+              <li><span>Space</span> Hard drop</li>
+              <li><span>R</span> Restart</li>
+            </ul>
+          </section>
+
+          <section class="panel touch-panel" aria-label="Touch controls">
+            <div class="panel-heading">
+              <h2>Touch Controls</h2>
+            </div>
+            <div class="touch-grid">
+              <button type="button" class="control-button" data-action="left">←</button>
+              <button type="button" class="control-button" data-action="rotate">⟳</button>
+              <button type="button" class="control-button" data-action="right">→</button>
+              <button type="button" class="control-button" data-action="down">↓</button>
+              <button type="button" class="control-button wide" data-action="drop">Hard Drop</button>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
